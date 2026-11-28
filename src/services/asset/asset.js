@@ -13,8 +13,12 @@ async function getAssets(queryData) {
 
     return { data: response.data, pagination: response.pagination };
   } catch (error) {
-    const errMsg = error || "Fetch assets failed.";
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Failed to fetch asset. Try again later.";
+
+    throw new Error(message);
   }
 }
 
@@ -26,8 +30,12 @@ async function getAssetInfo(queryParam) {
     );
     return response.data;
   } catch (error) {
-    const errMsg = error || "Fetch asset info failed";
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Failed to fetch asset info. Try again later.";
+
+    throw new Error(message);
   }
 }
 
@@ -37,8 +45,12 @@ async function searchAsset(formData) {
     const response = await api.get(`/asset/search/?query=${query}`);
     return response.data;
   } catch (error) {
-    const errMsg = error.response?.data?.message;
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Failed to fetch asset info. Try again later.";
+
+    throw new Error(message);
   }
 }
 

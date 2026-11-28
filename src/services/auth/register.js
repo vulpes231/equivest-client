@@ -7,10 +7,12 @@ async function registerUser(formData) {
     const response = await api.create("/signup", formData);
     return { token: response.token };
   } catch (error) {
-    console.log(error);
-    const errMsg =
-      error || error?.message || "Registration failed. Try again later.";
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Registration failed. Try again later.";
+
+    throw new Error(message);
   }
 }
 
@@ -20,8 +22,12 @@ async function completeRegister(formData) {
     console.log(response.data);
     return { user: response.data };
   } catch (error) {
-    const errMsg = error || error?.message;
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Unable to complete registration. Try again later.";
+
+    throw new Error(message);
   }
 }
 

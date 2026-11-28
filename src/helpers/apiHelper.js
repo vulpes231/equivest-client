@@ -1,5 +1,6 @@
 import axios from "axios";
 import { devUrl, getAccessToken, liveUrl } from "../constants";
+import loggerService from "../services/loggerService";
 
 axios.defaults.baseURL = liveUrl;
 
@@ -25,17 +26,25 @@ axios.interceptors.response.use(
   function (response) {
     return response.data ? response.data : response;
   },
-  function (error) {
-    let message;
 
-    switch (error.response?.status) {
+  function (error) {
+    const status = error.response?.status;
+
+    let message =
+      error.response?.data?.message ||
+      error.message ||
+      "An unexpected error occurred";
+
+    switch (status) {
       case 500:
-        message = error.response.data.message;
+        message = error.response?.data?.message || "Internal server error";
         break;
-      case 401:
+
+      case 401: {
+        const url = error.config?.url || "";
+
         const isAuthRoute =
-          error.config.url.includes("/login") ||
-          error.config.url.includes("/code/auth");
+          url.includes("/login") || url.includes("/code/auth");
 
         if (!isAuthRoute) {
           sessionStorage.clear();
@@ -44,18 +53,42 @@ axios.interceptors.response.use(
 
         message = error.response?.data?.message || "Unauthorized";
         break;
+      }
+
       case 403:
-        message = error.response.data?.message || "Forbidden";
+        message = error.response?.data?.message || "Forbidden";
+
         sessionStorage.clear();
         window.location.href = "/login";
         break;
+
       case 404:
-        message = error.response.data?.message || "Not found";
+        message = error.response?.data?.message || "Resource not found";
         break;
+
       default:
-        message = error.response?.data?.message || error.message || error;
+        if (!error.response) {
+          if (error.code === "ECONNABORTED") {
+            message = "Request timed out. Please try again.";
+          } else if (error.code === "ERR_NETWORK") {
+            message =
+              "Unable to connect to the server. Check your internet connection and try again.";
+          } else {
+            message = "Unable to complete your request. Please try again.";
+          }
+        }
     }
-    return Promise.reject(message);
+
+    // Preserve the original Axios error.
+    error.userMessage = message;
+
+    if (error.code !== "ERR_CANCELED") {
+      loggerService.logError(error, {
+        page: window.location.pathname,
+      });
+    }
+
+    return Promise.reject(error);
   },
 );
 

@@ -15,6 +15,7 @@ import { getUserInfo } from "../../services/user/user";
 // import SavingHistory from "./SavingsHistory";
 
 const Histories = () => {
+  document.title = "History | Equivest Market";
   const token = getAccessToken();
 
   const [activeHistoryTab, setActiveHistoryTab] = useState(() => {

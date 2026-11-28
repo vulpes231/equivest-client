@@ -8,9 +8,12 @@ async function logoutUser() {
 
     return response.data;
   } catch (error) {
-    const errMsg = error || error?.message;
-    // console.log(errMsg);
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Unable to logout. Please try again.";
+
+    throw new Error(message);
   }
 }
 

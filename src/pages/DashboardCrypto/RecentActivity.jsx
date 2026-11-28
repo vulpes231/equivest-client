@@ -13,7 +13,6 @@ import { MdOutlineCancel, MdOutlineCheckCircle } from "react-icons/md";
 import CurrencySign from "../CurrencySign";
 import { FaEllipsisVertical } from "react-icons/fa6";
 import ManageTrans from "../ManageTrans";
-
 const RecentActivity = () => {
   const queryData = { limit: 7 };
   const { data: trnxs } = useQuery({
@@ -31,7 +30,7 @@ const RecentActivity = () => {
       <Col>
         <Card className="card-height-100">
           <CardHeader className="card-header align-items-center d-flex">
-            <h4 className="card-title mb-0 flex-grow-1">Recent Transactions</h4>
+            <h4 className="card-title mb-0 grow">Recent Transactions</h4>
           </CardHeader>
           <CardBody className="p-0">
             {/* <SimpleBar style={{ height: "390px" }}> */}
@@ -71,7 +70,7 @@ const RecentActivity = () => {
                         )}{" "}
                       </div>
 
-                      <div className="flex-grow-1 ms-3">
+                      <div className="grow ms-3">
                         <h6 className="fs-15 mb-1 d-flex align-items-center gap-2">
                           <span>
                             {" "}
@@ -149,9 +148,9 @@ const RecentActivity = () => {
                             : null}
                         </span>
                       </div>
-                      <div className="flex-shrink-0 text-end">
-                        <span
-                          className={`fs-15 fw-medium mb-0 d-flex align-items-center  ${
+                      <div className="shrink-0 text-end">
+                        <div
+                          className={`fs-15 fw-medium mb-0 d-flex align-items-center gap-2  ${
                             trx.type === "deposit"
                               ? `text-success`
                               : trx.type === "transfer"
@@ -161,36 +160,44 @@ const RecentActivity = () => {
                                   : "text-info"
                           }`}
                         >
-                          {trx.type === "deposit"
-                            ? `+`
-                            : trx.type === "withdraw"
-                              ? `-`
-                              : null}
-                          <CurrencySign />
-                          {trx?.amount
-                            ? numeral(trx.amount).format("0,0.00")
-                            : numeral(0).format("0,0.00")}
-                        </span>
-                      </div>
-                      {displayMenu && (
-                        <div className="relative">
-                          <button
-                            style={{ border: "none" }}
-                            type="btn bg-transparent"
-                            onClick={() => setShowMenu(trx._id)}
-                          >
+                          <div className="d-flex align-items-center">
                             {" "}
-                            <FaEllipsisVertical />
-                          </button>
-                          {showMenu === trx._id && (
-                            <ManageTrans
-                              isOpen={showMenu}
-                              trxId={trx?._id}
-                              onClose={() => setShowMenu(false)}
-                            />
-                          )}
+                            {trx.type === "deposit"
+                              ? `+`
+                              : trx.type === "withdraw"
+                                ? `-`
+                                : null}
+                            <CurrencySign />
+                            {trx?.amount
+                              ? numeral(trx.amount).format("0,0.00")
+                              : numeral(0).format("0,0.00")}
+                          </div>
+                          <div style={{ width: "30px" }}>
+                            {displayMenu && (
+                              <div className="relative">
+                                <button
+                                  style={{
+                                    border: "none",
+                                    backgroundColor: "transparent",
+                                  }}
+                                  type="btn"
+                                  onClick={() => setShowMenu(trx._id)}
+                                >
+                                  {" "}
+                                  <FaEllipsisVertical />
+                                </button>
+                                {showMenu === trx._id && (
+                                  <ManageTrans
+                                    isOpen={showMenu}
+                                    trxId={trx?._id}
+                                    onClose={() => setShowMenu(false)}
+                                  />
+                                )}
+                              </div>
+                            )}
+                          </div>
                         </div>
-                      )}
+                      </div>
                     </div>
                   );
                 })

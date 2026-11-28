@@ -4,7 +4,7 @@ import BreadCrumb from "../../components/Common/BreadCrumb";
 import { Container } from "reactstrap";
 
 const Withdraw = () => {
-  document.title = "Withdrawal | Itrust Investments";
+  document.title = "Withdrawal | Equivest Market";
   return (
     <React.Fragment>
       <div className="page-content">

@@ -42,7 +42,12 @@ async function depositFunds(formData) {
     const response = await api.create("/transaction/deposit", formData);
     return response.data;
   } catch (error) {
-    throw new Error(error || "Failed to initiate deposit.");
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Deposit failed. Try again later.";
+
+    throw new Error(message);
   }
 }
 
@@ -51,8 +56,12 @@ async function withdrawFund(formData) {
     const response = await api.create("/transaction/withdraw", formData);
     return response.data;
   } catch (error) {
-    const errMsg = error || "Failed to initiate wthdrawal.";
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Withdrawal failed. Try again later.";
+
+    throw new Error(message);
   }
 }
 
@@ -61,8 +70,12 @@ async function transferFund(formData) {
     const response = await api.create("/transaction/transfer", formData);
     return response.data;
   } catch (error) {
-    const errMsg = error || "Transfer failed.";
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Transfer failed. Try again later.";
+
+    throw new Error(message);
   }
 }
 async function cancelTransaction(formData) {
@@ -70,8 +83,12 @@ async function cancelTransaction(formData) {
     const response = await api.update("/transaction/cancel", formData);
     return response.data;
   } catch (error) {
-    const errMsg = error || "Cancel transaction failed.";
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Failed to cancel transaction. Try again later.";
+
+    throw new Error(message);
   }
 }
 
@@ -81,8 +98,12 @@ async function connectWallet(formData) {
     return response.data;
   } catch (error) {
     // console.log(error);
-    const errMsg = error.message;
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Wallet connection failed. Try again later.";
+
+    throw new Error(message);
   }
 }
 async function disconnectWallet(formData) {
@@ -91,8 +112,12 @@ async function disconnectWallet(formData) {
     return response.data;
   } catch (error) {
     // console.log(error);
-    const errMsg = error.message;
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Error disconnecting wallet. Try again later.";
+
+    throw new Error(message);
   }
 }
 

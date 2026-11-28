@@ -8,8 +8,12 @@ async function getUserWallets() {
 
     return response.data || [];
   } catch (error) {
-    const errMsg = error.response?.data?.message;
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Failed to fetch user wallet. Try again later.";
+
+    throw new Error(message);
   }
 }
 
@@ -19,8 +23,12 @@ async function getWalletAnalytics() {
     // console.log(response.data);
     return response.data || null;
   } catch (error) {
-    const errMsg = error.response?.data?.message;
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Failed to fetch user wallet analytics. Try again later.";
+
+    throw new Error(message);
   }
 }
 async function getWalletInvestData() {
@@ -29,8 +37,12 @@ async function getWalletInvestData() {
     // console.log(response.data);
     return response.data || null;
   } catch (error) {
-    const errMsg = error.response?.data?.message;
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Failed to fetch invest data. Try again later.";
+
+    throw new Error(message);
   }
 }
 
@@ -40,8 +52,12 @@ async function getPortfolioAccounts() {
     // console.log(response.data);
     return response.data || null;
   } catch (error) {
-    const errMsg = error.response?.data?.message;
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Failed to fetch portfolio accounts. Try again later.";
+
+    throw new Error(message);
   }
 }
 
@@ -51,8 +67,12 @@ async function getTradingAccounts() {
     // console.log(response.data);
     return response.data || null;
   } catch (error) {
-    const errMsg = error.response?.data?.message;
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Failed to fetch trading accounts. Try again later.";
+
+    throw new Error(message);
   }
 }
 
@@ -62,8 +82,12 @@ async function getTotalNetworth() {
     // console.log(response.data);
     return response.data || null;
   } catch (error) {
-    const errMsg = error.response?.data?.message;
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Failed to fetch total networth. Try again later.";
+
+    throw new Error(message);
   }
 }
 

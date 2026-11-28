@@ -7,8 +7,12 @@ async function verifyEmail(formData) {
     const response = await api.create("/code/mail", formData);
     return response.data;
   } catch (error) {
-    const errMsg = error || "Failed to submit code!.";
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Failed to submit code. Try again later.";
+
+    throw new Error(message);
   }
 }
 
@@ -23,8 +27,12 @@ async function verifyTwoFa(formData) {
 
     return { user: response.data, token: response.token };
   } catch (error) {
-    const errMsg = error || "Aunthentication failed.";
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Authentication failed. Try again later.";
+
+    throw new Error(message);
   }
 }
 
@@ -47,7 +55,12 @@ const submitVericationRequest = async (formData, files) => {
     const response = await api.upload("/kyc", formDataToSend);
     return response;
   } catch (error) {
-    throw new Error(error || "Failed to submit verification");
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Failed to submit data. Try again later.";
+
+    throw new Error(message);
   }
 };
 
@@ -66,7 +79,12 @@ const submitAddressVericationRequest = async (formData, files) => {
     const response = await api.upload("/kyc/address-proof", formDataToSend);
     return response;
   } catch (error) {
-    throw new Error(error || "Failed to submit address verification");
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Failed to submit data. Try again later.";
+
+    throw new Error(message);
   }
 };
 

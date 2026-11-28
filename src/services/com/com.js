@@ -8,8 +8,12 @@ export const sendCOMCode = async (formData) => {
 
     return response.data;
   } catch (error) {
-    const errMsg = error.response?.data?.message;
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Failed to send code. Try again later.";
+
+    throw new Error(message);
   }
 };
 
@@ -19,7 +23,11 @@ export const verifyCOMCode = async (formData) => {
 
     return response.data;
   } catch (error) {
-    const errMsg = error.response?.data?.message;
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Failed to verify code. Try again later.";
+
+    throw new Error(message);
   }
 };

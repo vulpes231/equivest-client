@@ -9,8 +9,12 @@ async function sendAuthCode(formData) {
     const response = await api.create("/mail/loginotp", formData);
     return response.data;
   } catch (error) {
-    const errMsg = error || "Failed to resend OTP!.";
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Failed to send code. Try again later.";
+
+    throw new Error(message);
   }
 }
 
@@ -19,8 +23,12 @@ async function sendEmailVerificationCode(formData) {
     const response = await api.create("/mail/emailotp", formData);
     return response.data;
   } catch (error) {
-    const errMsg = error || "Failed to resend code!.";
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Failed to send code. Try again later.";
+
+    throw new Error(message);
   }
 }
 

@@ -7,8 +7,12 @@ async function openPosition(formData) {
     const response = await api.create("/trade", formData);
     return response.data;
   } catch (error) {
-    const errMsg = error.response?.message?.data;
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Failed to open trade. Try again later.";
+
+    throw new Error(message);
   }
 }
 async function closeSingleTrade(formData) {
@@ -16,8 +20,12 @@ async function closeSingleTrade(formData) {
     const response = await api.update("/trade", formData);
     return response.data;
   } catch (error) {
-    const errMsg = error.response?.message?.data;
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Failed to close trade. Try again later.";
+
+    throw new Error(message);
   }
 }
 async function closePosition(formData) {
@@ -25,8 +33,12 @@ async function closePosition(formData) {
     const response = await api.create("/trade/sell", formData);
     return response.data;
   } catch (error) {
-    const errMsg = error.response?.message?.data;
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Failed to close position. Try again later.";
+
+    throw new Error(message);
   }
 }
 
@@ -48,8 +60,12 @@ async function searchTrades(formData) {
     const response = await api.get(`/trade/search/?query=${query}`);
     return response.data;
   } catch (error) {
-    const errMsg = error.response?.data?.message;
-    throw new Error(errMsg);
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Failed to get data. Try again later.";
+
+    throw new Error(message);
   }
 }
 

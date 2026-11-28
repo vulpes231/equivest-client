@@ -10,10 +10,12 @@ async function loginUser(formData) {
 
     return { user: response.data || response, token: response.token };
   } catch (error) {
-    const errMsg = error || error.message;
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Unable to login. Please try again.";
 
-    console.log(errMsg);
-    throw new Error(errMsg);
+    throw new Error(message);
   }
 }
 
