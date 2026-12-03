@@ -41,11 +41,11 @@ const ManageTrans = ({ isOpen, trxId, onClose }) => {
       ref={modalRef}
       style={{
         position: "absolute",
-        top: "90px",
+        top: "30%",
         right: "10px",
         // backgroundColor: "transparent",
       }}
-      className="bg-white py-2 px-4 shadow rounded-2"
+      className="bg-white py-1 px-4 shadow rounded-2"
     >
       <button
         type="button"

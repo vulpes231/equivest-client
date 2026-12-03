@@ -41,7 +41,7 @@ const ManageMobileTrade = ({ onClose, trade }) => {
         top: "50%",
         right: 0,
         zIndex: 100000,
-        minWidth: "150px",
+        minWidth: "120px",
       }}
     >
       <div className="d-flex flex-column gap-2">

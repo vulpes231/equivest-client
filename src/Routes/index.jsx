@@ -7,7 +7,7 @@ import VerticalLayout from "../Layouts/index";
 
 //routes
 import { authProtectedRoutes, publicRoutes } from "./allRoutes";
-import { AuthProtected } from "./AuthProtected";
+import { AuthProtected, PublicRoute } from "./AuthProtected";
 import { useDispatch } from "react-redux";
 import { initializeLayoutMode } from "../features/layouts/thunk";
 import PublicLayout from "./PublicLayout";
@@ -26,12 +26,12 @@ const Index = () => {
   }, [pathname]);
   return (
     <React.Fragment>
-      <Routes>
+      {/* <Routes>
         <Route>
           {publicRoutes.map((route, idx) => (
             <Route
               path={route.path}
-              element={<PublicLayout>{route.component}</PublicLayout>}
+              element={<NonAuthLayout>{route.component}</NonAuthLayout>}
               key={idx}
               exact={true}
             />
@@ -49,6 +49,40 @@ const Index = () => {
               }
               key={idx}
               exact={true}
+            />
+          ))}
+        </Route>
+      </Routes> */}
+
+      <Routes>
+        <Route>
+          {publicRoutes.map((route, idx) => (
+            <Route
+              path={route.path}
+              element={
+                <NonAuthLayout>
+                  {["/", "/login"].includes(route.path) ? (
+                    <PublicLayout>{route.component}</PublicLayout>
+                  ) : (
+                    route.component
+                  )}
+                </NonAuthLayout>
+              }
+              key={idx}
+            />
+          ))}
+        </Route>
+
+        <Route>
+          {authProtectedRoutes.map((route, idx) => (
+            <Route
+              path={route.path}
+              element={
+                <AuthProtected>
+                  <VerticalLayout>{route.component}</VerticalLayout>
+                </AuthProtected>
+              }
+              key={idx}
             />
           ))}
         </Route>

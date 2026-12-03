@@ -1,10 +1,12 @@
 import React, { useEffect, useCallback } from "react";
 import Navbar from "../pages/Landing/Navbar";
 import Footer from "../pages/Landing/Footer";
-import { useLocation } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { createSelector } from "reselect";
 import { useDispatch, useSelector } from "react-redux";
 import { changeLayoutMode } from "../features/layouts/thunk";
+import { useProfile } from "../hooks/userHooks";
+import { validateSession } from "../constants";
 
 const selectLayoutState = (state) => state.Layout;
 
@@ -18,6 +20,16 @@ const selectLayoutProperties = createSelector(
 const PublicLayout = ({ children }) => {
   const location = useLocation();
   const dispatch = useDispatch();
+
+  const { loading, token } = useProfile();
+
+  if (loading) return null;
+
+  const hasValidSession = !!token && validateSession();
+
+  if (hasValidSession) {
+    return <Navigate to="/dashboard" replace />;
+  }
 
   const { layoutModeType } = useSelector(selectLayoutProperties);
 

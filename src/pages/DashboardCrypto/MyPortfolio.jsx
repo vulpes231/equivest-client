@@ -18,6 +18,7 @@ import {
   getWalletLogoBySlug,
 } from "../../constants";
 import numeral from "numeral";
+import CurrencySign from "../CurrencySign";
 
 const MyPortfolio = ({
   wallets,
@@ -192,13 +193,13 @@ const MyPortfolio = ({
                             {wallet.slug}
                           </p>
                         </div>
-                        <div className="flex-shrink-0 text-end">
-                          <h6 className="mb-1 text-nowrap">
-                            {sign}
+                        <div className="shrink-0 text-end">
+                          <h6 className="mb-1 text-nowrap d-flex">
+                            <CurrencySign />
                             {numeral(totalAccountBalance).format("0,0.00")}
                           </h6>
-                          <p className="text-success fs-13 mb-0 text-nowrap">
-                            {sign}{" "}
+                          <span className="text-success fs-13 mb-0 text-nowrap d-flex">
+                            <CurrencySign />
                             {wallet.slug === "auto"
                               ? numeral(
                                   wallet.balance.available - planTotal,
@@ -206,7 +207,7 @@ const MyPortfolio = ({
                               : numeral(wallet.balance.available).format(
                                   "0,0.00",
                                 )}
-                          </p>
+                          </span>
                         </div>
                       </div>
                     </div>

@@ -4,6 +4,7 @@ import { Col, Row } from "reactstrap";
 import { formatCurrency } from "../../constants";
 import numeral from "numeral";
 import GeneralButton from "../GeneralButton";
+import CurrencySign from "../CurrencySign";
 
 const BottomStats = ({ walletAnalytics, walletData, currency }) => {
   const totalInv = walletData ? walletData["default"]?.totalInvested : 0;
@@ -27,8 +28,8 @@ const BottomStats = ({ walletAnalytics, walletData, currency }) => {
           md={4}
         >
           <div className="d-flex flex-column">
-            <span className="fs-17 fw-semibold text-nowrap">
-              {sign}
+            <span className="fs-17 fw-semibold text-nowrap d-flex">
+              <CurrencySign />
               {walletAnalytics
                 ? numeral(totalInv).format("0,0.00")
                 : numeral(0).format("0,0.00")}
@@ -44,9 +45,9 @@ const BottomStats = ({ walletAnalytics, walletData, currency }) => {
           className="border-1 border-dotted p-2"
         >
           <div className="d-flex flex-column">
-            <span className="fs-17 fw-semibold text-nowrap">
+            <span className="fs-17 fw-semibold text-nowrap d-flex">
               {" "}
-              {sign}
+              <CurrencySign />
               {walletAnalytics
                 ? numeral(walletAnalytics?.totalSavings).format("0,0.00")
                 : numeral(0).format("0,0.00")}
@@ -62,8 +63,8 @@ const BottomStats = ({ walletAnalytics, walletData, currency }) => {
           className="border-1 border-dotted p-2"
         >
           <div className="d-flex flex-column">
-            <span className="fs-17 fw-semibold text-nowrap">
-              {sign}{" "}
+            <span className="fs-17 fw-semibold text-nowrap d-flex">
+              <CurrencySign />{" "}
               {walletAnalytics
                 ? numeral(walletAnalytics?.cashBalance).format("0,0.00")
                 : numeral(0).format("0,0.00")}

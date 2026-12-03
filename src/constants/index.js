@@ -1,8 +1,9 @@
+import axios from "axios";
 import { auto, broke, cash } from "../assets";
 
-function getAccessToken() {
-  return sessionStorage.getItem("token") || null;
-}
+const getAccessToken = () => {
+  return localStorage.getItem("token") || sessionStorage.getItem("token");
+};
 
 const liveUrl = "https://equivest.trustserver.cloud";
 const devUrl = "http://localhost:5001";
@@ -271,6 +272,49 @@ const HOME_STYLES = `
 .home-page .home-h-2 { height:8px; }
 `;
 
+const clearAuthSession = () => {
+  const keys = ["token", "user", "sessionExpiresAt", "lastLogin", "loginType"];
+
+  keys.forEach((key) => {
+    localStorage.removeItem(key);
+    sessionStorage.removeItem(key);
+  });
+
+  delete axios.defaults.headers.common.Authorization;
+};
+
+const validateSession = () => {
+  const storage = localStorage.getItem("token")
+    ? localStorage
+    : sessionStorage.getItem("token")
+      ? sessionStorage
+      : null;
+
+  if (!storage) return false;
+
+  const expiresAt = Number(storage.getItem("sessionExpiresAt"));
+
+  if (!expiresAt || Date.now() >= expiresAt) {
+    clearSavedInfo();
+    return false;
+  }
+
+  return true;
+};
+
+const clearSavedInfo = () => {
+  localStorage.removeItem("token");
+  localStorage.removeItem("user");
+  localStorage.removeItem("refreshToken");
+  localStorage.removeItem("sessionExpiresAt");
+
+  sessionStorage.removeItem("token");
+  sessionStorage.removeItem("user");
+  sessionStorage.removeItem("refreshToken");
+  sessionStorage.removeItem("sessionExpiresAt");
+  return true;
+};
+
 export {
   getAccessToken,
   validateFileSize,
@@ -292,4 +336,7 @@ export {
   getSize,
   getBodySize,
   HOME_STYLES,
+  clearSavedInfo,
+  validateSession,
+  clearAuthSession,
 };
