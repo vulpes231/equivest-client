@@ -20,12 +20,10 @@ async function verifyTwoFa(formData) {
   try {
     const response = await api.create("/code/auth", formData);
 
-    console.log(response);
-
-    sessionStorage.setItem("token", response.token);
-    sessionStorage.setItem("user", response.user);
-
-    return { user: response.data, token: response.token };
+    return {
+      user: response.data,
+      token: response.token,
+    };
   } catch (error) {
     const message =
       error.response?.data?.message ||

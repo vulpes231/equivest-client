@@ -45,7 +45,7 @@ axios.interceptors.response.use(
 
     switch (status) {
       case 401: {
-        const isAuthRoute = ["/signin", "/login", "/code/auth"].some((route) =>
+        const isAuthRoute = ["/signin", "/login", "/twofactor"].some((route) =>
           url.includes(route),
         );
 

@@ -68,10 +68,12 @@ import pri from "./landing/pri.png";
 import rad from "./landing/rad.png";
 import joinbg from "./landing/joinbg.png";
 import defUser from "./def-user.png";
+import usdcBase from "./usdc.png";
 
 export {
   logo,
   defUser,
+  usdcBase,
   joinbg,
   darklogo,
   about,

@@ -24,11 +24,8 @@ const AuthProtected = ({ children }) => {
 
   const [sessionValid, setSessionValid] = useState(() => validateSession());
 
-  const userLoginType = JSON.parse(
-    localStorage.getItem("loginType") ||
-      sessionStorage.getItem("loginType") ||
-      "null",
-  );
+  const userLoginType =
+    sessionStorage.getItem("loginType") ?? localStorage.getItem("loginType");
 
   useEffect(() => {
     if (userProfile) {

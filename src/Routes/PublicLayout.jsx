@@ -21,19 +21,10 @@ const PublicLayout = ({ children }) => {
   const location = useLocation();
   const dispatch = useDispatch();
 
+  // All hooks must execute on every render
   const { loading, token } = useProfile();
 
-  if (loading) return null;
-
-  const hasValidSession = !!token && validateSession();
-
-  if (hasValidSession) {
-    return <Navigate to="/dashboard" replace />;
-  }
-
   const { layoutModeType } = useSelector(selectLayoutProperties);
-
-  const showAuth = ["/verifyemail", "/login", "/register", "/forgot-password"];
 
   const onChangeLayoutMode = useCallback(
     (value) => {
@@ -45,6 +36,17 @@ const PublicLayout = ({ children }) => {
   useEffect(() => {
     window.dispatchEvent(new Event("resize"));
   }, [layoutModeType]);
+
+  // Conditional returns AFTER all hooks
+  if (loading) return null;
+
+  const hasValidSession = !!token && validateSession();
+
+  if (hasValidSession) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  const showAuth = ["/verifyemail", "/login", "/register", "/forgot-password"];
 
   return (
     <>

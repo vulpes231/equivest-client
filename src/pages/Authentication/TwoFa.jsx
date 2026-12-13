@@ -27,9 +27,7 @@ const TwoFa = () => {
   const [error, setError] = useState("");
   const [otp, setOtp] = useState(["", "", "", ""]);
 
-  const sessionUser = JSON.parse(sessionStorage.getItem("user"));
-
-  const sessionEmail = sessionUser ? sessionUser.credentials?.email : "";
+  const sessionEmail = sessionStorage.getItem("email_registered") || "";
 
   const resendMutation = useMutation({
     mutationFn: sendAuthCode,
@@ -41,9 +39,21 @@ const TwoFa = () => {
 
   const verifyTwoFaMutation = useMutation({
     mutationFn: verifyTwoFa,
+
     onError: (err) => setError(err.message),
-    onSuccess: () => {
-      // sessionStorage.removeItem("email_registered");
+
+    onSuccess: ({ user, token }) => {
+      sessionStorage.setItem("token", token);
+      sessionStorage.setItem("user", JSON.stringify(user));
+
+      sessionStorage.setItem(
+        "sessionExpiresAt",
+        String(Date.now() + 15 * 60 * 60 * 1000),
+      );
+
+      sessionStorage.removeItem("pending2faToken");
+      sessionStorage.removeItem("email_registered");
+
       window.location.href = "/dashboard";
     },
   });
@@ -76,9 +86,12 @@ const TwoFa = () => {
     if (!sessionEmail) {
       setError("Problem re-sending OTP. Try again later");
       sessionStorage.clear();
+
       setTimeout(() => {
         window.location.href = "/login";
       }, 1000);
+
+      return;
     }
 
     if (code.length !== 4) {

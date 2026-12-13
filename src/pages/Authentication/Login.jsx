@@ -52,18 +52,13 @@ const Login = (props) => {
 
       clearSavedInfo();
 
-      // Temporary 2FA authentication is not a completed login.
       if (user?.accountStatus?.twoFaActivated) {
-        sessionStorage.setItem("token", token);
-        sessionStorage.setItem("user", JSON.stringify(user));
-        sessionStorage.setItem("loginType", user.loginType || "user");
-
+        sessionStorage.setItem("pending2faToken", token);
         sessionStorage.setItem("email_registered", validation.values.email);
 
         window.location.href = "/twofactor";
         return;
       }
-
       const storage = rememberMe ? localStorage : sessionStorage;
 
       const expiresAt = Date.now() + 15 * 60 * 60 * 1000;

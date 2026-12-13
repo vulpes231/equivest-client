@@ -9,7 +9,7 @@ import SuccessToast from "../../components/Common/SuccessToast";
 import { formatCurrency } from "../../constants";
 import { CenterSpan, CustomSpan, FlexRow } from "./DepositUtils";
 import { FaDollarSign } from "react-icons/fa";
-import { btc, dep, eth, usdt } from "../../assets";
+import { btc, dep, eth, usdcBase, usdt } from "../../assets";
 import { IoAlertCircleOutline } from "react-icons/io5";
 import Loader from "../../components/Common/Loader";
 import { PiCopyLight } from "react-icons/pi";
@@ -34,6 +34,13 @@ const methods = [
     network: "TRC20",
     img: usdt,
     symbol: "USDT",
+  },
+  {
+    id: "usdcErc",
+    label: "USDC",
+    network: "BASE",
+    img: usdcBase,
+    symbol: "USDC",
   },
 ];
 
@@ -91,6 +98,7 @@ const Crypto = ({ settings, user }) => {
         ERC20: settings?.cryptoWallets?.["usdtErc"],
         TRC20: settings?.cryptoWallets?.["usdtTrc"],
       },
+      usdc: { BASE: settings?.cryptoWallets?.["usdcErc"] },
     };
 
     return addressMap[name]?.[network] || null;
@@ -104,6 +112,7 @@ const Crypto = ({ settings, user }) => {
         ERC20: user?.settings?.cryptoWallets?.["usdtErc"],
         TRC20: user?.settings?.cryptoWallets?.["usdtTrc"],
       },
+      usdc: { BASE: settings?.cryptoWallets?.["usdcErc"] },
     };
 
     return addressMap[name]?.[network] || null;

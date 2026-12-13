@@ -15,6 +15,7 @@ const PortfolioStatistics = ({
   currentNetWorth = 0,
   currency,
   user,
+  trades,
 }) => {
   const [range, setRange] = React.useState("ALL");
   const walletId = activeWallet?._id;
@@ -236,7 +237,7 @@ const PortfolioStatistics = ({
           opacityTo: 0.1,
           stops: [0, 90, 100],
         },
-        colors: ["#10B981"],
+        colors: ["#5162be"],
       },
 
       markers: {
@@ -250,7 +251,7 @@ const PortfolioStatistics = ({
         curve: "smooth",
         width: 2,
         lineCap: "round",
-        colors: ["#10B981"],
+        colors: ["#5162be"],
       },
 
       grid: {
@@ -395,7 +396,7 @@ const PortfolioStatistics = ({
         <Card>
           <CardHeader>
             <div className="d-flex align-items-center">
-              <div className="grow">
+              <div className="flex-grow-1">
                 <h5 className="card-title mb-0">Statistics</h5>
               </div>
               <div className="toolbar d-flex align-items-start justify-content-center flex-wrap gap-2">
@@ -404,9 +405,7 @@ const PortfolioStatistics = ({
                     key={r}
                     type="button"
                     className={`${
-                      range === r
-                        ? "bg-custom-gradient border-0 text-white"
-                        : "btn-soft-secondary"
+                      range === r ? "btn-primary" : "btn-soft-primary"
                     } btn timeline-btn btn-sm`}
                     onClick={() => setRange(r)}
                   >
@@ -433,6 +432,7 @@ const PortfolioStatistics = ({
             cashAccount={cash}
             user={user}
             currency={currency}
+            trades={trades}
           />
         </Card>
       </Col>
