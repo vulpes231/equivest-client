@@ -22,7 +22,7 @@ import { getUserPositions } from "../../services/user/position";
 import { getUserInfo } from "../../services/user/user";
 
 const BuySell = () => {
-  document.title = "Market - Equivest Market";
+  document.title = "Market - Itrust Investments";
 
   const tk = getAccessToken();
   const { assetId } = useParams();
@@ -136,12 +136,13 @@ const BuySell = () => {
               accounts={tradingAccounts}
               walletData={walletData}
               investOptions={user?.investmentInfo}
+              currency={user?.currency}
             />
           )}
 
           {activeMarketTab === "asset" && !showTradeSection && (
             <Row className="px-3">
-              <Market />
+              <Market currency={user?.currency} />
             </Row>
           )}
 

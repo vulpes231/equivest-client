@@ -24,7 +24,7 @@ import { getUserPositions } from "../../services/user/position";
 import { getUserInfo } from "../../services/user/user";
 
 const Portfolio = () => {
-  document.title = "Portfolio - Equivest Market";
+  document.title = "Portfolio - Itrust Investments";
 
   const tk = getAccessToken();
 
@@ -141,6 +141,8 @@ const Portfolio = () => {
     wallets.length > 0 &&
     wallets.find((wall) => wall.slug === "cash");
 
+  // user.investmentInfo
+
   return (
     <React.Fragment>
       <div className="page-content">
@@ -171,6 +173,7 @@ const Portfolio = () => {
                 activeWallet={activeWallet}
                 trades={positionData?.positions}
                 accounts={filteredWallets}
+                currency={user?.currency}
               />
               <Positions accounts={filteredWallets} currency={user?.currency} />
             </Col>
@@ -179,7 +182,7 @@ const Portfolio = () => {
                 walletData={walletData}
                 tradingAccounts={tradingAccounts}
                 currency={user?.currency}
-                investOptions={user?.investmentInfo}
+                investOptions={user?.investmentInfo?.margin}
               />
               <AssetGraph
                 count={positionData?.positions?.length}

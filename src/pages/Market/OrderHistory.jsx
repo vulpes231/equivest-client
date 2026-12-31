@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Card, CardBody, CardHeader, Col, Input, Row } from "reactstrap";
 import TableContainer from "../../components/Common/TableContainer";
 import {
+  convertCurrency,
   formatCurrency,
   formatMarketCap,
   getAccessToken,
@@ -75,12 +76,12 @@ const OrderHistory = ({ currency }) => {
         }` || "Unknown",
       img: trade?.asset?.img || "/default-coin.png",
       account: trade?.wallet?.name || "/default-coin.png",
-      amount: numeral(trade?.execution?.amount).format("$0,0.00"),
+      amount: trade?.execution?.amount,
       quantity: parseFloat(trade?.execution?.quantity).toFixed(4),
-      currentValue: numeral(trade?.performance?.currentValue).format("$0,0.00"),
-      unrealizedProfit: numeral(0).format("$0,0.00"),
-      realizedProfit:
-        numeral(trade.performance?.totalReturn).format("$0,0.00") || 0,
+      currentValue: trade?.performance?.currentValue,
+      unrealizedProfit: 0,
+      executionType: trade.executionType,
+      realizedProfit: trade.performance?.totalReturn || 0,
       symbol: trade?.asset?.symbol,
       percentChange: trade.performance?.totalReturnPercent?.toFixed(2) || 0,
       unrealizedPercentChange: parseFloat(0).toFixed(2),
@@ -92,6 +93,8 @@ const OrderHistory = ({ currency }) => {
           : "ri-arrow-down-line",
     }));
   }, [filteredTrades]);
+
+  // console.log(transformedData);
 
   const columns = useMemo(
     () => [
@@ -138,7 +141,11 @@ const OrderHistory = ({ currency }) => {
         accessorKey: "amount",
         enableColumnFilter: false,
         cell: (cell) => {
-          return <Amount {...cell} />;
+          const value = Number(cell.getValue()) || 0;
+
+          const converted = convertCurrency(value, currency, currency);
+
+          return <span>{formatCurrency(converted, currency?.symbol)}</span>;
         },
       },
       {
@@ -154,7 +161,28 @@ const OrderHistory = ({ currency }) => {
         accessorKey: "currentValue",
         enableColumnFilter: false,
         cell: (cell) => {
-          return <CurrentValue {...cell} />;
+          const value = Number(cell.getValue()) || 0;
+
+          const converted = convertCurrency(value, currency, currency);
+
+          return <span>{formatCurrency(converted, currency?.symbol)}</span>;
+        },
+      },
+
+      {
+        header: "Leverage",
+        accessorKey: "execution.leverage",
+        enableColumnFilter: false,
+        cell: (cell) => {
+          const trade = cell.row.original;
+
+          return (
+            <span>
+              {trade.executionType === "leverage"
+                ? `${trade.execution?.leverage || 1}x`
+                : "-"}
+            </span>
+          );
         },
       },
       {
@@ -166,6 +194,7 @@ const OrderHistory = ({ currency }) => {
             <UnrealizedPL
               value={cell.getValue()}
               percent={cell.row.original.unrealizedPercentChange}
+              currency={currency}
             />
           );
         },
@@ -179,6 +208,8 @@ const OrderHistory = ({ currency }) => {
             <RealizedPL
               value={cell.getValue()}
               percent={cell.row.original.percentChange}
+              cell={cell}
+              currency={currency}
             />
           );
         },
@@ -243,7 +274,7 @@ const OrderHistory = ({ currency }) => {
 
   return (
     <React.Fragment>
-      <Card>
+      <Card className="mb-4">
         <CardHeader>
           <div className="align-items-center">
             <div className="mb-3">

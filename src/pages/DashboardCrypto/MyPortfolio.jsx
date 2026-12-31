@@ -12,6 +12,8 @@ import { PortfolioCharts } from "./DashboardCryptoCharts";
 
 import { capitalize } from "lodash";
 import {
+  convertCurrency,
+  convertFromUSD,
   formatCurrency,
   getTotalProfit,
   getWalletColorBySlug,
@@ -27,17 +29,18 @@ const MyPortfolio = ({
   networth,
   user,
 }) => {
-  const sign = sessionStorage.getItem("currencySign") ?? null;
   const [selectedWallet, setSelectedWallet] = useState("All");
-
+  // console.log(networth);
   const onWalletChange = (wallet) => {
     setSelectedWallet(wallet);
   };
 
   const planTotal =
-    user?.activePlans?.reduce((sum, plan) => {
-      return sum + plan.balance.total;
-    }, 0) ?? 0;
+    user?.activePlans
+      ?.filter((pl) => pl.status === "active")
+      .reduce((sum, plan) => {
+        return sum + plan.balance.total;
+      }, 0) ?? 0;
 
   const getFilteredWallets = () => {
     if (!wallets || wallets.length === 0) return [];
@@ -81,7 +84,7 @@ const MyPortfolio = ({
               <UncontrolledDropdown direction="start">
                 <DropdownToggle
                   tag="button"
-                  className="btn btn-soft-secondary btn-sm"
+                  className="btn btn-soft-primary btn-sm"
                 >
                   <span className="text-uppercase">
                     {selectedWallet}
@@ -146,6 +149,18 @@ const MyPortfolio = ({
                 getFilteredWallets().map((wallet, index) => {
                   const totalAccountBalance =
                     wallet.balance.total + getTotalProfit(wallet, walletData);
+
+                  const convertedBal = convertCurrency(
+                    totalAccountBalance,
+                    user?.currency,
+                    user?.currency,
+                  );
+
+                  const convertedAvail = convertCurrency(
+                    wallet.balance.available,
+                    user?.currency,
+                    user?.currency,
+                  );
                   return (
                     <div
                       key={wallet._id}
@@ -193,20 +208,18 @@ const MyPortfolio = ({
                             {wallet.slug}
                           </p>
                         </div>
-                        <div className="shrink-0 text-end">
-                          <h6 className="mb-1 text-nowrap d-flex">
+                        <div className="flex-shrink-0 text-end">
+                          <h6 className="mb-1 text-nowrap d-flex align-items-center">
                             <CurrencySign />
-                            {numeral(totalAccountBalance).format("0,0.00")}
+                            {numeral(convertedBal).format("0,0.00")}
                           </h6>
-                          <span className="text-success fs-13 mb-0 text-nowrap d-flex">
-                            <CurrencySign />
+                          <span className="text-success fs-13 mb-0 text-nowrap d-flex align-items-center">
+                            <CurrencySign />{" "}
                             {wallet.slug === "auto"
                               ? numeral(
-                                  wallet.balance.available - planTotal,
+                                  convertedAvail, //- planTotal
                                 ).format("0,0.00")
-                              : numeral(wallet.balance.available).format(
-                                  "0,0.00",
-                                )}
+                              : numeral(convertedAvail).format("0,0.00")}
                           </span>
                         </div>
                       </div>

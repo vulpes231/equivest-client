@@ -27,11 +27,16 @@ const AuthProtected = ({ children }) => {
   const userLoginType =
     sessionStorage.getItem("loginType") ?? localStorage.getItem("loginType");
 
+  const currency = userProfile?.currency;
+
   useEffect(() => {
-    if (userProfile) {
-      sessionStorage.setItem("currencySign", userProfile.currency.sign);
+    if (!currency) {
+      return;
     }
-  }, [userProfile]);
+    if (currency) {
+      sessionStorage.setItem("currencySign", currency.sign);
+    }
+  }, [currency]);
 
   // console.log(userProfile);
 

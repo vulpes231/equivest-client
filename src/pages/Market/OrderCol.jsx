@@ -1,4 +1,6 @@
+import numeral from "numeral";
 import React from "react";
+import { convertCurrency, formatCurrency } from "../../constants";
 
 const Date = (cell) => {
   return <React.Fragment>{cell.getValue()}</React.Fragment>;
@@ -48,23 +50,47 @@ const Account = (cell) => {
   );
 };
 
-const Amount = (cell) => {
-  return <React.Fragment>{cell.getValue()}</React.Fragment>;
+const Amount = ({ value, currency, baseCurrency }) => {
+  // console.log(value);
+  const converted = convertCurrency(Number(value) || 0, baseCurrency, currency);
+
+  return <>{formatCurrency(converted, currency?.symbol)}</>;
 };
 
 const Quantity = (cell) => {
   return <React.Fragment>{cell.getValue()}</React.Fragment>;
 };
 
-const CurrentValue = (cell) => {
-  return <React.Fragment>{cell.getValue()}</React.Fragment>;
+const CurrentValue = ({ cell, currency }) => {
+  const currentValue =
+    Number(cell?.row?.original?.performance?.currentValue) || 0;
+
+  const marginDebt = Number(cell?.row?.original?.execution?.marginDebt) || 0;
+
+  const adjustedValue = currentValue;
+
+  const total = adjustedValue - marginDebt;
+
+  return (
+    <>
+      {formatCurrency(
+        convertCurrency(total, currency, currency),
+        currency?.symbol,
+      )}
+    </>
+  );
 };
 
-const UnrealizedPL = ({ value, percent }) => {
+const UnrealizedPL = ({ value, percent, currency }) => {
   return (
     <React.Fragment>
       <div className="d-flex gap-2 flex-column">
-        <span>{value}</span>
+        <span>
+          {formatCurrency(
+            convertCurrency(value, currency, currency),
+            currency?.symbol,
+          )}
+        </span>
         <span
           className={`${percent < 0 ? "text-danger" : "text-success"} fs-12`}
         >
@@ -75,11 +101,19 @@ const UnrealizedPL = ({ value, percent }) => {
   );
 };
 
-const RealizedPL = ({ value, percent }) => {
+const RealizedPL = ({ cell, value, percent, currency }) => {
+  const totalReturn = value || 0;
+
+  const adjustedReturn = totalReturn;
   return (
     <React.Fragment>
       <div className="d-flex gap-2 flex-column">
-        <span>{value}</span>
+        <span>
+          {formatCurrency(
+            convertCurrency(adjustedReturn, currency, currency),
+            currency?.symbol,
+          )}
+        </span>
         <span
           className={`${percent < 0 ? "text-danger" : "text-success"} fs-12`}
         >

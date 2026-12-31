@@ -23,7 +23,7 @@ import { getUserPositions } from "../../services/user/position";
 import { getUserInfo } from "../../services/user/user";
 
 const DashboardCrypto = () => {
-  document.title = "Dashboard - Equivest Market";
+  document.title = "Dashboard - Itrust Investments";
 
   const tk = getAccessToken();
 
@@ -91,8 +91,8 @@ const DashboardCrypto = () => {
                 currentNetWorth={totalNetworth}
                 currency={user?.currency}
               />
-              <Widgets1 />
-              <MyCurrencies />
+              <Widgets1 currency={user?.currency} />
+              <MyCurrencies currency={user?.currency} />
             </Col>
             <Col md={4}>
               <MyPortfolio
@@ -102,14 +102,14 @@ const DashboardCrypto = () => {
                 networth={totalNetworth}
                 user={user}
               />
-              <Holdings currency={user?.currency} />
+              <Holdings />
               <AssetGraph
                 count={positionData?.positions?.length}
                 walletAnalytics={walletAnalytics}
                 walletData={walletData}
               />
-              <RecentActivity currency={user?.currency} />
-              <RecentOrders trades={trades} currency={user?.currency} />
+              <RecentActivity />
+              <RecentOrders trades={trades} />
             </Col>
           </Row>
         </Container>

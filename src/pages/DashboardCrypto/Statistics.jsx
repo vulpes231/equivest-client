@@ -23,6 +23,14 @@ const Statistics = ({
     queryKey: ["chart", range],
   });
 
+  // console.table(
+  //   chartData?.map((item) => ({
+  //     date: new Date(item.x).toLocaleString(),
+  //     value: item.y,
+  //     reason: item.reason,
+  //   })),
+  // );
+
   const getTickAmount = (range) => {
     switch (range) {
       case "1D":
@@ -165,7 +173,7 @@ const Statistics = ({
           x: item.x,
           y: item.y,
         })),
-        color: "#10B981",
+        color: "#5162be",
       },
     ],
     [filteredData],
@@ -226,7 +234,7 @@ const Statistics = ({
           opacityTo: 0.1,
           stops: [0, 90, 100],
         },
-        colors: ["#10B981"],
+        colors: ["#5162be"],
       },
 
       markers: {
@@ -240,7 +248,7 @@ const Statistics = ({
         curve: "smooth",
         width: 2,
         lineCap: "round",
-        colors: ["#10B981"],
+        colors: ["#5162be"],
       },
 
       grid: {
@@ -390,7 +398,7 @@ const Statistics = ({
           />
           <CardHeader>
             <div className="d-flex flex-column gap-2 gap-md-0 flex-md-row align-items-md-center">
-              <div className="grow">
+              <div className="flex-grow-1">
                 <h5 className="card-title mb-0">Statistics</h5>
               </div>
               <div className="toolbar d-flex align-items-start justify-content-md-center flex-wrap gap-2">
@@ -399,9 +407,7 @@ const Statistics = ({
                     key={r}
                     type="button"
                     className={`${
-                      range === r
-                        ? "bg-custom-gradient text-white border-0"
-                        : "btn-soft-secondary"
+                      range === r ? "btn-primary" : "btn-soft-primary"
                     } btn timeline-btn btn-sm`}
                     onClick={() => setRange(r)}
                   >
@@ -423,11 +429,7 @@ const Statistics = ({
               />
             </div>
           </CardBody>
-          <BottomStats
-            walletAnalytics={analytics}
-            walletData={walletData}
-            currency={currency}
-          />
+          <BottomStats walletAnalytics={analytics} walletData={walletData} />
         </Card>
       </Col>
     </React.Fragment>

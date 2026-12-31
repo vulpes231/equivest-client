@@ -4,6 +4,7 @@ import { Card, CardBody, CardHeader, Col, Row } from "reactstrap";
 import TableContainer from "../../components/Common/TableContainer";
 import { Price, Pairs, HighPrice, LowPrice, MarketVolume } from "./MarketCol";
 import {
+  convertCurrency,
   formatCurrency,
   formatMarketCap,
   getAccessToken,
@@ -19,7 +20,7 @@ import {
 import { getUserInfo } from "../../services/user/user";
 import SuccessToast from "../../components/Common/SuccessToast";
 
-const Market = () => {
+const Market = ({ currency }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [assetFilter, setAssetFilter] = useState("stock");
   const [sort, setSort] = useState("market_cap");
@@ -96,11 +97,51 @@ const Market = () => {
             : asset.name
           : "Unknown",
         img: asset?.imageUrl || "/default-coin.png",
-        price: formatCurrency(asset?.priceData?.current) || 0,
+        price:
+          formatCurrency(
+            convertCurrency(
+              asset?.priceData?.current,
+              {
+                symbol: "USD",
+                rate: 1,
+              },
+              currency,
+            ),
+            currency?.symbol,
+          ) || 0,
         symbol: asset?.symbol || "",
-        dailyHigh: formatCurrency(asset?.priceData?.dayHigh) || 0,
-        dailyLow: formatCurrency(asset?.priceData?.dayLow) || 0,
-        volume: formatMarketCap(asset?.priceData?.volume) || 0,
+        dailyHigh:
+          formatCurrency(
+            convertCurrency(
+              asset?.priceData?.dayHigh,
+              {
+                symbol: "USD",
+                rate: 1,
+              },
+              currency,
+            ),
+            currency?.symbol,
+          ) || 0,
+        dailyLow:
+          formatCurrency(
+            convertCurrency(
+              asset?.priceData?.dayLow,
+              {
+                symbol: "USD",
+                rate: 1,
+              },
+              currency,
+            ),
+            currency?.symbol,
+          ) || 0,
+        volume: formatMarketCap(
+          convertCurrency(
+            asset.priceData.volume,
+            { symbol: "USD", rate: 1 },
+            currency,
+          ),
+          currency?.symbol,
+        ),
         percentChange: asset?.priceData?.changePercent?.toFixed(2) || 0,
         percentageClass:
           (asset?.priceData?.changePercent || 0) > 0 ? "success" : "danger",
@@ -308,7 +349,7 @@ const Market = () => {
 
                 {/* Asset Type Filter */}
                 <select
-                  className="btn btn-soft-secondary btn-sm text-capitalize"
+                  className="btn btn-soft-primary btn-sm text-capitalize"
                   name="assetFilter"
                   onChange={(e) => handleAssetFilterChange(e.target.value)}
                   value={assetFilter}
@@ -324,8 +365,8 @@ const Market = () => {
                   onClick={() => handleSortChange("24h_change")}
                   className={`btn btn-sm text-capitalize ${
                     sort === "24h_change" && !showWatchlistOnly
-                      ? "bg-custom-gradient text-white border-0"
-                      : "btn-soft-secondary"
+                      ? "btn-primary"
+                      : "btn-soft-primary"
                   }`}
                 >
                   24H
@@ -336,9 +377,7 @@ const Market = () => {
                   type="button"
                   onClick={handleWatchlistFilter}
                   className={`btn btn-sm text-capitalize ${
-                    showWatchlistOnly
-                      ? "bg-custom-gradient text-white border-0"
-                      : "btn-soft-secondary"
+                    showWatchlistOnly ? "btn-primary" : "btn-soft-primary"
                   }`}
                 >
                   {"Watchlist"}
@@ -350,8 +389,8 @@ const Market = () => {
                   onClick={() => handleSortChange("top_gainers")}
                   className={`btn btn-sm text-capitalize ${
                     sort === "top_gainers" && !showWatchlistOnly
-                      ? "bg-custom-gradient text-white border-0"
-                      : "btn-soft-secondary"
+                      ? "btn-primary"
+                      : "btn-soft-primary"
                   }`}
                 >
                   Top Gainers
@@ -363,8 +402,8 @@ const Market = () => {
                   onClick={() => handleSortChange("top_losers")}
                   className={`btn btn-sm text-capitalize ${
                     sort === "top_losers" && !showWatchlistOnly
-                      ? "bg-custom-gradient text-white border-0"
-                      : "btn-soft-secondary"
+                      ? "btn-primary"
+                      : "btn-soft-primary"
                   }`}
                 >
                   Top Losers
@@ -376,8 +415,8 @@ const Market = () => {
                   onClick={() => handleSortChange("market_cap")}
                   className={`btn btn-sm text-capitalize ${
                     sort === "market_cap" && !showWatchlistOnly
-                      ? "bg-custom-gradient text-white border-0"
-                      : "btn-soft-secondary"
+                      ? "btn-primary"
+                      : "btn-soft-primary"
                   }`}
                 >
                   Market Cap
@@ -393,7 +432,7 @@ const Market = () => {
               className="text-center py-5 gap-2 d-flex align-items-center justify-content-center"
               style={{ height: "500px" }}
             >
-              <div className="spinner-border text-secondary" role="status">
+              <div className="spinner-border text-primary" role="status">
                 <span className="visually-hidden">Loading...</span>
               </div>
               <p className="mt-2 text-muted">
@@ -425,7 +464,7 @@ const Market = () => {
               {showWatchlistOnly && (
                 <button
                   onClick={() => setShowWatchlistOnly(false)}
-                  className="btn btn-sm bg-custom-gradient text-white border-0 mt-2"
+                  className="btn btn-sm btn-primary mt-2"
                 >
                   Browse Assets
                 </button>
